@@ -24,7 +24,7 @@
 
     const originalPlatform = Object.getOwnPropertyDescriptor(process, "platform");
     const originalKill = process.kill.bind(process);
-    const originalExec = childProcess.exec.bind(childProcess);
+    const originalExec = childProcess.exec;
 
 // private
 
@@ -170,7 +170,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should replace plugin placeholders in front index", () => {
 
@@ -181,7 +181,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should replace plugin placeholders in front app", () => {
 
@@ -191,7 +191,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should return front app sourcemap", () => {
 
@@ -201,7 +201,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should return registered commands", () => {
 
@@ -211,7 +211,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should register a command and emit registered-command-added", () => {
 
@@ -242,7 +242,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should reject registering an existing command", () => {
 
@@ -263,7 +263,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should delete a registered command and emit registered-command-deleted", () => {
 
@@ -302,7 +302,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should reject deleting an unknown command", () => {
 
@@ -314,7 +314,7 @@ describe("mediator", () => {
 
         }, NotFoundError);
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should return no running command by default", () => {
 
@@ -324,7 +324,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should run a command with options and emit logs then ended", () => {
 
@@ -383,7 +383,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should skip empty working directory and missing optional spawn options", () => {
 
@@ -402,7 +402,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should emit running-command-failed when the command exits with an error", () => {
 
@@ -425,7 +425,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should emit running-command-failed when the binary is missing", () => {
 
@@ -447,7 +447,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should handle missing stdio, stderr after an error, and a command already removed", () => {
 
@@ -502,7 +502,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should run a command without stdio streams", () => {
 
@@ -539,7 +539,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should reject stopping an unknown running command", () => {
 
@@ -559,7 +559,7 @@ describe("mediator", () => {
 
         }
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     _itOnlyOnWin32()("should stop a running command on win32", () => {
 
@@ -589,7 +589,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should resolve with the error when win32 stop fails", () => {
 
@@ -638,7 +638,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should stop a running command with SIGTERM outside win32", () => {
 
@@ -670,7 +670,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should resolve with the error when SIGTERM throws an Error", () => {
 
@@ -709,7 +709,7 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should resolve with the error when SIGTERM throws a non-Error", () => {
 
@@ -749,6 +749,6 @@ describe("mediator", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
 });

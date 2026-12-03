@@ -16,7 +16,7 @@ export default class EventEmitter<T extends { [K in keyof T]: unknown[] }> exten
 
     // public methods
 
-    public on<K extends keyof T & string>(event: K, listener: Listener<T[K]>): this {
+    public on<K extends keyof T & string> (event: K, listener: Listener<T[K]>): this {
 
         let byEvent: Map<string, EventListener> | undefined = this._wrappers.get(listener);
 
@@ -42,7 +42,7 @@ export default class EventEmitter<T extends { [K in keyof T]: unknown[] }> exten
 
     }
 
-    public off<K extends keyof T & string>(event: K, listener: Listener<T[K]>): this {
+    public off<K extends keyof T & string> (event: K, listener: Listener<T[K]>): this {
 
         const byEvent: Map<string, EventListener> | undefined = this._wrappers.get(listener);
         const wrapper: EventListener | undefined = byEvent?.get(event);
@@ -62,7 +62,7 @@ export default class EventEmitter<T extends { [K in keyof T]: unknown[] }> exten
 
     }
 
-    public once<K extends keyof T & string>(event: K, listener: Listener<T[K]>): this {
+    public once<K extends keyof T & string> (event: K, listener: Listener<T[K]>): this {
 
         const onceListener: Listener<T[K]> = (...args: T[K]): void => {
 
@@ -75,7 +75,7 @@ export default class EventEmitter<T extends { [K in keyof T]: unknown[] }> exten
 
     }
 
-    public emit<K extends keyof T & string>(event: K, ...args: T[K]): boolean {
+    public emit<K extends keyof T & string> (event: K, ...args: T[K]): boolean {
 
         return this.dispatchEvent(new CustomEvent(event, {
             "detail": args
